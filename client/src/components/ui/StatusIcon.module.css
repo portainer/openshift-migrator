@@ -1,0 +1,22 @@
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+
+.sm { width: 16px; height: 16px; font-size: 9px; }
+.md { width: 20px; height: 20px; font-size: 11px; }
+.lg { width: 26px; height: 26px; font-size: 13px; }
+
+.pass    { background: var(--color-success-subtle); color: var(--color-success); }
+.warn    { background: var(--color-warning-subtle); color: var(--color-warning); }
+.fail    { background: var(--color-danger-subtle);  color: var(--color-danger); }
+.pending { background: var(--color-surface-2);      color: var(--color-text-muted); }
+.running { background: var(--color-accent-subtle);  color: var(--color-accent); animation: spin 1.2s linear infinite; }
+.info    { background: var(--color-info-subtle);    color: var(--color-info); }
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

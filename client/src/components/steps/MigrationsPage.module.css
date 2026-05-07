@@ -1,0 +1,66 @@
+.page { padding: 28px 32px; max-width: 900px; }
+.header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; }
+.title { font-size: 20px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.sub { font-size: 13px; color: var(--color-text-secondary); }
+
+.empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px 20px; text-align: center; }
+.emptyTitle { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+.emptySub { font-size: 13px; color: var(--color-text-secondary); max-width: 420px; }
+
+.list { display: flex; flex-direction: column; gap: 8px; }
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cardHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; cursor: pointer;
+  transition: background 0.1s;
+  gap: 16px;
+}
+.cardHeader:hover { background: var(--color-surface-2); }
+
+.cardLeft { flex: 1; min-width: 0; }
+.cardName { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.cardMeta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--color-text-secondary); font-family: var(--font-mono); }
+
+.cardRight { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.chevron { font-size: 10px; color: var(--color-text-muted); margin-left: 4px; }
+
+.cardDetail {
+  border-top: 1px solid var(--color-border-subtle);
+  padding: 14px 16px;
+  background: var(--color-surface-2);
+}
+
+.noWorkloads { font-size: 13px; color: var(--color-text-muted); }
+
+.workloadList { display: flex; flex-direction: column; gap: 8px; }
+
+.workloadRow {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  flex-wrap: wrap;
+}
+
+.workloadInfo { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.workloadName { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+.workloadType { font-size: 10px; font-family: var(--font-mono); background: var(--color-surface-2); color: var(--color-text-muted); padding: 1px 5px; border-radius: 3px; }
+
+.workloadMeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.metaChip { font-size: 11px; color: var(--color-text-secondary); }
+.metaChip code { font-family: var(--font-mono); background: var(--color-surface-2); padding: 1px 4px; border-radius: 3px; color: var(--color-text-primary); }
+
+.workloadErrors { width: 100%; margin-left: 30px; display: flex; flex-direction: column; gap: 2px; }
+.errorLine { font-size: 11px; color: var(--color-danger); }
+.workloadWarnings { width: 100%; margin-left: 30px; display: flex; flex-direction: column; gap: 2px; }
+.warnLine { font-size: 11px; color: var(--color-warning); }
+
+.migrationMeta { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }

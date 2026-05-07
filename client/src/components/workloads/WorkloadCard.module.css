@@ -1,0 +1,45 @@
+.card {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.12s, box-shadow 0.12s;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.card:hover { border-color: #adb5bd; box-shadow: var(--shadow-md); }
+.selected { border-color: var(--color-accent); background: var(--color-accent-subtle); }
+.selected:hover { border-color: var(--color-accent-hover); }
+.excluded { opacity: 0.55; cursor: default; }
+.notSelectable { cursor: default; }
+
+.left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }
+
+.checkbox {
+  width: 15px; height: 15px; border-radius: 2px; flex-shrink: 0; margin-top: 2px;
+  border: 1.5px solid var(--color-border); background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: #fff; transition: all 0.1s;
+}
+.checked { background: var(--color-accent); border-color: var(--color-accent); }
+.disabled { border-color: var(--color-border); opacity: 0.5; }
+
+.info { flex: 1; min-width: 0; }
+
+.nameRow { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.name { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+.kind { font-size: 10px; font-family: var(--font-mono); background: var(--color-surface-2); color: var(--color-text-secondary); padding: 1px 5px; border-radius: 3px; border: 1px solid var(--color-border); }
+
+.meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
+.dot { color: var(--color-text-muted); }
+.image { font-family: var(--font-mono); font-size: 11px; color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 300px; }
+
+.exclusionReason { font-size: 11px; color: var(--color-text-muted); margin-top: 3px; }
+
+.warnings { display: flex; flex-direction: column; gap: 2px; margin-top: 5px; }
+.warnItem { font-size: 11px; display: flex; gap: 4px; }
+.warn { color: var(--color-warning); }
+.blocked { color: var(--color-danger); }
+.info { color: var(--color-text-secondary); }
