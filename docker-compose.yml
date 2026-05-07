@@ -1,0 +1,30 @@
+services:
+  migrator:
+    build: .
+    image: portainer-migration-assistant:latest
+    container_name: portainer-migrator
+    ports:
+      - "4550:4550"
+    volumes:
+      - ./data:/data
+    environment:
+      # Required: generate a random 32+ character string
+      # Example: openssl rand -hex 32
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?ENCRYPTION_KEY is required}
+      # Required: generate a random secret for JWT signing
+      # Example: openssl rand -hex 32
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      PORT: 4550
+      DATA_DIR: /data
+      # Session duration — default 8h. Examples: 4h, 24h, 7d
+      SESSION_DURATION: ${SESSION_DURATION:-8h}
+    restart: unless-stopped
+
+    # To use custom TLS certificates instead of the auto-generated self-signed cert:
+    # 1. Place tls.crt and tls.key in ./data/certs/
+    # 2. The server will use them automatically on next start
+    #
+    # volumes:
+    #   - ./data:/data
+    #   - /path/to/your/certs/tls.crt:/data/certs/tls.crt:ro
+    #   - /path/to/your/certs/tls.key:/data/certs/tls.key:ro
