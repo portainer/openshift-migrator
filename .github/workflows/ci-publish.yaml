@@ -70,9 +70,12 @@ jobs:
 
       - name: "[execution] push image to registry"
         # Extract the pre-built OCI tarball and push via imagetools create.
-        # When given an oci-layout:// source, imagetools uploads all blobs and
-        # platform manifests from the local layout then creates the manifest
-        # index — correctly handling the multi-arch image index end-to-end.
+        # Specify the tag explicitly in the oci-layout reference — Docker 28+ /
+        # BuildKit v0.29+ no longer resolves an untagged oci-layout reference
+        # and defaults to :latest, which won't exist in the layout.
+        # The org.opencontainers.image.ref.name annotation in index.json stores
+        # only the tag portion (e.g. pr-2), not the full image name, so the tag
+        # value from the artifact file is the correct reference to use here.
         # The fork's code was compiled in the sandboxed ci workflow — we never
         # execute it here.
         run: |
@@ -80,7 +83,7 @@ jobs:
           tar -xf /tmp/image.tar -C /tmp/image-oci
           docker buildx imagetools create \
             --tag ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.value }} \
-            oci-layout:///tmp/image-oci
+            "oci-layout:///tmp/image-oci:${{ steps.tag.outputs.value }}"
 
       - name: "[execution] post PR comment"
         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
