@@ -86,17 +86,35 @@ jobs:
             "oci-layout:///tmp/image-oci:${{ steps.tag.outputs.value }}"
 
       - name: "[execution] post PR comment"
-        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const prNumber = parseInt('${{ steps.tag.outputs.pr_number }}', 10);
             const tag = '${{ steps.tag.outputs.value }}';
             const registry = '${{ env.REGISTRY }}';
             const image = '${{ env.IMAGE_NAME }}';
+            const marker = '<!-- ci-publish-image-comment -->';
+            const body = `${marker}\n> [!NOTE]\n> PR image published: \`${registry}/${image}:${tag}\``;
 
-            await github.rest.issues.createComment({
+            const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: prNumber,
-              body: `> [!NOTE]\n> PR image published: \`${registry}/${image}:${tag}\``,
             });
+
+            const existing = comments.find(c => c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
